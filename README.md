@@ -2,10 +2,7 @@
 
 This mod gives Claude Code the look of the classic **Turbo Vision**-style text-mode
 interfaces of the early 90s DOS IDEs and utilities: a dithered blue desktop, double and
-single borders, hard shadows and the classic palette. It has two parts:
-
-- a **look** for the Claude desktop and mobile apps, set by the mod when a session starts;
-- a **color theme** for the Claude Code CLI in a terminal, picked with `/theme`.
+single borders, hard shadows and the classic palette, in the Claude desktop and mobile apps.
 
 ## Desktop and mobile apps
 
@@ -26,19 +23,6 @@ The look is dark only, like the classic text-mode palette: light text on blue. E
 red, success green and warnings amber/yellow. It follows your accessibility settings: with
 higher contrast or an accessibility font turned on, the app draws plain rows. Permission
 prompts, questions and the message box keep the app's own shape.
-
-## Terminal
-
-This part applies only if you run the Claude Code CLI (`claude`) in a terminal; the desktop
-app is not affected. A terminal draws no background picture, borders or shadows, so the CLI
-gets colors only:
-
-1. In Claude Code, run `/theme` and pick **Turbo Vision Blue**. Text, the prompt border,
-   diffs, status colors and your message background change to the text-mode palette.
-2. Claude Code cannot change the terminal's own background. For the blue background, add
-   [`extras/windows-terminal-scheme.json`](extras/windows-terminal-scheme.json) to the
-   `schemes` list in Windows Terminal's `settings.json`, then pick **Turbo Vision Blue**
-   under a profile's *Appearance → Color scheme*.
 
 ## Install
 
@@ -61,8 +45,9 @@ New sessions get the look; disable or uninstall the plugin to go back to the def
   open an issue with the toast text.
 - **Messages have no borders or shadows, but the background is blue.** The app build does
   not support message styles yet; the mod falls back to colors and background only.
-- **Turbo Vision Blue is missing from `/theme`.** Restart Claude Code once after installing
-  the plugin.
+- **A reopened session shows plain messages.** The mod applies the look when the session
+  starts, which happens when you send a message: send one and the whole conversation is
+  restyled.
 
 ## Contents
 
@@ -70,5 +55,3 @@ New sessions get the look; disable or uninstall the plugin to go back to the def
 | --- | --- |
 | `hooks/register.tsx` | Sets the look (colors, dithered backdrop, message styles) at session start |
 | `hooks/make-colors.js` | Color helper from Claude Code's plugin-authoring skill; leave it as is |
-| `themes/turbo-vision-blue.json` | Terminal color theme "Turbo Vision Blue" for the Claude Code CLI, picked with `/theme` |
-| `extras/windows-terminal-scheme.json` | Optional Windows Terminal color scheme with the blue background |
