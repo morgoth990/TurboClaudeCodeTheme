@@ -2,7 +2,7 @@ import type { Register, ThemeColor, ThemeMessageRule, ThemeSetArgs } from 'claud
 
 import { makeColors } from './make-colors.js'
 
-// Turbo Git classic palette (crates/tv/src/theme.rs).
+// Classic Turbo Vision-style text-mode palette.
 const DESKTOP = '#1b277a'
 const DESKTOP_DOT = '#4a58a8'
 const WINDOW = '#122ca6'
@@ -18,7 +18,7 @@ const CYAN = '#6fe6f0'
 const SHADOW = { x: 9, y: 7, blur: 0, color: '#00000096' } as const
 
 const { theme, problems } = makeColors({
-  label: 'Turbo Git',
+  label: 'Turbo Vision Blue',
   only: 'dark',
   roles: { accent: '#2bb3bf', danger: '#ff7a7a', success: '#7df08a', warning: ACCENT_YELLOW, pro: '#d69bff' },
   dark: {

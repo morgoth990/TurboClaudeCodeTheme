@@ -1,5 +1,5 @@
 {
   "name": "turbo-claude-code-theme",
   "owner": { "name": "luca.salmin" },
-  "plugins": [{ "name": "turbogit-look", "source": "./" }]
+  "plugins": [{ "name": "turbo-vision-look", "source": "./" }]
 }
