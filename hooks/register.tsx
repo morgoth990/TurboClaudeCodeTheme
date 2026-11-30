@@ -12,7 +12,6 @@ const FRAME_INACTIVE = '#8f9cd4'
 const ACCENT_YELLOW = '#ffe05a'
 const DIALOG = '#c6cad0'
 const DIALOG_TEXT = '#12151a'
-const TRACK = '#0c1e74'
 const CYAN = '#6fe6f0'
 // Dark gray for the app's side panels: the dialog gray, darkened so light text reads.
 const PANEL = '#3a3d44'
@@ -26,7 +25,9 @@ const { theme, problems } = makeColors({
   dark: {
     gray: {
       anchors: {
-        'surface-0': TRACK,
+        // The page and side panels, also drawn before the dither scene is up
+        // (app start, before the first message): a dark gray, not blue.
+        'surface-0': '#26282d',
         // Cards and dialog side columns (like the settings list): a darker gray.
         'surface-1': '#2f3238',
         'surface-2': PANEL,
