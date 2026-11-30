@@ -13,6 +13,8 @@ single borders, hard shadows and the classic palette, in the Claude desktop and 
 | Part | How it looks |
 | --- | --- |
 | Background | The dithered blue desktop: a checker of light dots on dark blue |
+| Side panels and message box | Dark gray over the desktop; selected tabs sit on a darker gray, not a light one |
+| Behind the messages | A see-through dark gray veil, with the dither showing through |
 | Claude's replies | Blue windows with a double white border and square corners |
 | Your messages | Gray dialogs with a single dark border |
 | Tool calls | Small blue windows with a single light border and monospaced text |

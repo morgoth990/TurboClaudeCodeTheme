@@ -27,13 +27,17 @@ const { theme, problems } = makeColors({
     gray: {
       anchors: {
         'surface-0': TRACK,
-        'surface-1': DESKTOP,
+        // Cards and dialog side columns (like the settings list): a darker gray.
+        'surface-1': '#2f3238',
         'surface-2': PANEL,
         'surface-3': '#44474f',
         'text-primary': '#ffffff',
         'text-secondary': WINDOW_TEXT,
         'text-muted': '#9dabe0',
       },
+      // The lightest stop: selected tabs, hovers and borders are veils of it in
+      // dark mode. A mid gray instead of white keeps those veils dark.
+      stops: { 0: '#8a8f99' },
     },
     git: {
       added: '#7df08a',

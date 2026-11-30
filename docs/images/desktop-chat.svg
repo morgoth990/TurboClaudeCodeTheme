@@ -1,60 +1,106 @@
-<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 960 640" width="960" height="640" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 1600 640" width="1600" height="640" font-family="Segoe UI, Helvetica, Arial, sans-serif">
   <defs>
     <pattern id="dither" width="4" height="4" patternUnits="userSpaceOnUse">
       <rect width="4" height="4" fill="#1b277a"/>
       <rect x="0" y="0" width="1" height="1" fill="#4a58a8"/>
       <rect x="2" y="2" width="1" height="1" fill="#4a58a8"/>
     </pattern>
+    <!-- the veil behind the messages fades out at its edges, into the bare dither -->
+    <linearGradient id="veil" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#3a3d44" stop-opacity="0"/>
+      <stop offset="0.1" stop-color="#3a3d44" stop-opacity="0.6"/>
+      <stop offset="0.9" stop-color="#3a3d44" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#3a3d44" stop-opacity="0"/>
+    </linearGradient>
   </defs>
 
   <!-- dithered desktop -->
-  <rect width="960" height="640" fill="url(#dither)"/>
+  <rect width="1600" height="640" fill="url(#dither)"/>
 
-  <!-- user message: gray dialog, single border, hard shadow -->
-  <rect x="449" y="47" width="480" height="64" fill="#000" fill-opacity="0.59"/>
-  <rect x="440" y="40" width="480" height="64" fill="#c6cad0"/>
-  <rect x="445" y="45" width="470" height="54" fill="none" stroke="#12151a" stroke-width="1.5"/>
-  <text x="460" y="68" font-size="15" fill="#12151a">Add a --dry-run flag to the cleanup script so it only</text>
-  <text x="460" y="89" font-size="15" fill="#12151a">lists the files it would delete.</text>
+  <!-- left sidebar: dark gray panel over the desktop -->
+  <rect x="0" y="0" width="210" height="640" fill="#3a3d44" fill-opacity="0.92"/>
+  <rect x="210" y="0" width="1" height="640" fill="#8a8f99" fill-opacity="0.25"/>
+  <rect x="14" y="16" width="182" height="32" rx="6" fill="#8a8f99" fill-opacity="0.18"/>
+  <path d="M28 32 H40 M34 26 V38" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="50" y="37" font-size="14" fill="#ffffff">New session</text>
+  <text x="18" y="80" font-size="12" font-weight="600" fill="#9dabe0">Today</text>
+  <!-- selected session: a dark veil, not a light one -->
+  <rect x="10" y="90" width="190" height="30" rx="6" fill="#8a8f99" fill-opacity="0.15"/>
+  <text x="20" y="110" font-size="14" fill="#ffffff">Cleanup dry-run flag</text>
+  <text x="20" y="144" font-size="14" fill="#e6eaf6">Fix flaky login test</text>
+  <text x="20" y="174" font-size="14" fill="#e6eaf6">Release notes draft</text>
+  <text x="18" y="214" font-size="12" font-weight="600" fill="#9dabe0">Yesterday</text>
+  <text x="20" y="242" font-size="14" fill="#e6eaf6">Migrate config loader</text>
+  <text x="20" y="272" font-size="14" fill="#e6eaf6">Theme colors</text>
 
-  <!-- tool rows -->
-  <rect x="46" y="140" width="330" height="28" fill="#000" fill-opacity="0.59"/>
-  <rect x="40" y="135" width="330" height="28" fill="#122ca6"/><rect x="42.5" y="137.5" width="325" height="23" fill="none" stroke="#8f9cd4" stroke-width="1.5"/>
-  <text x="52" y="154" font-family="Consolas, Menlo, monospace" font-size="13" fill="#e6eaf6">Read  scripts/cleanup.sh</text>
+  <!-- center: the area behind the messages, a see-through veil that fades into the dither -->
+  <rect x="291" y="0" width="1040" height="640" fill="url(#veil)"/>
 
-  <rect x="46" y="180" width="330" height="28" fill="#000" fill-opacity="0.59"/>
-  <rect x="40" y="175" width="330" height="28" fill="#122ca6"/><rect x="42.5" y="177.5" width="325" height="23" fill="none" stroke="#8f9cd4" stroke-width="1.5"/>
-  <text x="52" y="194" font-family="Consolas, Menlo, monospace" font-size="13" fill="#e6eaf6">Edit  scripts/cleanup.sh</text>
-  <text x="270" y="194" font-family="Consolas, Menlo, monospace" font-size="13" fill="#7df08a">+12</text>
-  <text x="310" y="194" font-family="Consolas, Menlo, monospace" font-size="13" fill="#ff7a7a">-3</text>
+  <g transform="translate(331 0)">
+    <!-- user message: gray dialog, single border, hard shadow -->
+    <rect x="449" y="47" width="480" height="64" fill="#000" fill-opacity="0.59"/>
+    <rect x="440" y="40" width="480" height="64" fill="#c6cad0"/>
+    <rect x="445" y="45" width="470" height="54" fill="none" stroke="#12151a" stroke-width="1.5"/>
+    <text x="460" y="68" font-size="15" fill="#12151a">Add a --dry-run flag to the cleanup script so it only</text>
+    <text x="460" y="89" font-size="15" fill="#12151a">lists the files it would delete.</text>
 
-  <!-- assistant message: blue window, double border, hard shadow -->
-  <rect x="49" y="237" width="620" height="250" fill="#000" fill-opacity="0.59"/>
-  <rect x="40" y="230" width="620" height="250" fill="#122ca6"/>
-  <rect x="44" y="234" width="612" height="242" fill="none" stroke="#f6f8fc" stroke-width="1.5"/>
-  <rect x="48" y="238" width="604" height="234" fill="none" stroke="#f6f8fc" stroke-width="1.5"/>
-  <text x="66" y="272" font-size="18" font-weight="bold" fill="#ffe05a">Dry-run mode</text>
-  <text x="66" y="302" font-size="15" fill="#e6eaf6">The script now accepts --dry-run. With the flag set it walks</text>
-  <text x="66" y="325" font-size="15" fill="#e6eaf6">the same folders but prints each path instead of removing it.</text>
+    <!-- tool rows -->
+    <rect x="46" y="140" width="330" height="28" fill="#000" fill-opacity="0.59"/>
+    <rect x="40" y="135" width="330" height="28" fill="#122ca6"/><rect x="42.5" y="137.5" width="325" height="23" fill="none" stroke="#8f9cd4" stroke-width="1.5"/>
+    <text x="52" y="154" font-family="Consolas, Menlo, monospace" font-size="13" fill="#e6eaf6">Read  scripts/cleanup.sh</text>
 
-  <!-- code block inside the reply -->
-  <rect x="66" y="345" width="568" height="70" fill="#0c1e74"/>
-  <text x="80" y="370" font-family="Consolas, Menlo, monospace" font-size="13"><tspan fill="#6fe6f0">if</tspan><tspan fill="#e6eaf6"> [ "$</tspan><tspan fill="#ffb05a">DRY_RUN</tspan><tspan fill="#e6eaf6">" = 1 ]; </tspan><tspan fill="#6fe6f0">then</tspan></text>
-  <text x="80" y="390" font-family="Consolas, Menlo, monospace" font-size="13"><tspan fill="#e6eaf6">  echo </tspan><tspan fill="#7df08a">"would delete: $f"</tspan></text>
-  <text x="80" y="408" font-family="Consolas, Menlo, monospace" font-size="13"><tspan fill="#6fe6f0">else</tspan><tspan fill="#e6eaf6"> rm -- "$f"; </tspan><tspan fill="#6fe6f0">fi</tspan></text>
+    <rect x="46" y="180" width="330" height="28" fill="#000" fill-opacity="0.59"/>
+    <rect x="40" y="175" width="330" height="28" fill="#122ca6"/><rect x="42.5" y="177.5" width="325" height="23" fill="none" stroke="#8f9cd4" stroke-width="1.5"/>
+    <text x="52" y="194" font-family="Consolas, Menlo, monospace" font-size="13" fill="#e6eaf6">Edit  scripts/cleanup.sh</text>
+    <text x="270" y="194" font-family="Consolas, Menlo, monospace" font-size="13" fill="#7df08a">+12</text>
+    <text x="310" y="194" font-family="Consolas, Menlo, monospace" font-size="13" fill="#ff7a7a">-3</text>
 
-  <text x="66" y="447" font-size="15" fill="#e6eaf6">Run it once with the flag to check the list before a real cleanup.</text>
+    <!-- assistant message: blue window, double border, hard shadow -->
+    <rect x="49" y="237" width="620" height="250" fill="#000" fill-opacity="0.59"/>
+    <rect x="40" y="230" width="620" height="250" fill="#122ca6"/>
+    <rect x="44" y="234" width="612" height="242" fill="none" stroke="#f6f8fc" stroke-width="1.5"/>
+    <rect x="48" y="238" width="604" height="234" fill="none" stroke="#f6f8fc" stroke-width="1.5"/>
+    <text x="66" y="272" font-size="18" font-weight="bold" fill="#ffe05a">Dry-run mode</text>
+    <text x="66" y="302" font-size="15" fill="#e6eaf6">The script now accepts --dry-run. With the flag set it walks</text>
+    <text x="66" y="325" font-size="15" fill="#e6eaf6">the same folders but prints each path instead of removing it.</text>
 
-  <!-- message box: one rounded row, then the session controls under it -->
-  <rect x="24" y="548" width="912" height="44" rx="12" fill="#18215f" stroke="#5b67a8" stroke-width="1"/>
-  <path d="M40 570 H54 M47 563 V577" stroke="#e6eaf6" stroke-width="1.8" stroke-linecap="round"/>
-  <text x="70" y="575" font-size="15" fill="#9dabe0">Reply to Claude…</text>
-  <!-- microphone -->
-  <rect x="913" y="561" width="8" height="12" rx="4" fill="none" stroke="#e6eaf6" stroke-width="1.6"/>
-  <path d="M909 570 a8 8 0 0 0 16 0 M917 578 V582" stroke="#e6eaf6" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <!-- code block inside the reply -->
+    <rect x="66" y="345" width="568" height="70" fill="#0c1e74"/>
+    <text x="80" y="370" font-family="Consolas, Menlo, monospace" font-size="13"><tspan fill="#6fe6f0">if</tspan><tspan fill="#e6eaf6"> [ "$</tspan><tspan fill="#ffb05a">DRY_RUN</tspan><tspan fill="#e6eaf6">" = 1 ]; </tspan><tspan fill="#6fe6f0">then</tspan></text>
+    <text x="80" y="390" font-family="Consolas, Menlo, monospace" font-size="13"><tspan fill="#e6eaf6">  echo </tspan><tspan fill="#7df08a">"would delete: $f"</tspan></text>
+    <text x="80" y="408" font-family="Consolas, Menlo, monospace" font-size="13"><tspan fill="#6fe6f0">else</tspan><tspan fill="#e6eaf6"> rm -- "$f"; </tspan><tspan fill="#6fe6f0">fi</tspan></text>
 
-  <!-- model, effort, permission mode -->
-  <text x="816" y="616" font-size="13" font-weight="600" fill="#f6f8fc" text-anchor="end">Opus 5.5</text>
-  <text x="878" y="616" font-size="13" font-weight="600" fill="#f6f8fc" text-anchor="end">Medium</text>
-  <text x="920" y="616" font-size="13" font-weight="600" fill="#f6f8fc" text-anchor="end">Auto</text>
+    <text x="66" y="447" font-size="15" fill="#e6eaf6">Run it once with the flag to check the list before a real cleanup.</text>
+
+    <!-- message box: a dark gray panel, then the session controls under it -->
+    <rect x="24" y="548" width="912" height="44" rx="12" fill="#3a3d44" fill-opacity="0.92" stroke="#8a8f99" stroke-opacity="0.5" stroke-width="1"/>
+    <path d="M40 570 H54 M47 563 V577" stroke="#e6eaf6" stroke-width="1.8" stroke-linecap="round"/>
+    <text x="70" y="575" font-size="15" fill="#9dabe0">Reply to Claude…</text>
+    <!-- microphone -->
+    <rect x="913" y="561" width="8" height="12" rx="4" fill="none" stroke="#e6eaf6" stroke-width="1.6"/>
+    <path d="M909 570 a8 8 0 0 0 16 0 M917 578 V582" stroke="#e6eaf6" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+
+    <!-- model, effort, permission mode -->
+    <text x="816" y="616" font-size="13" font-weight="600" fill="#f6f8fc" text-anchor="end">Opus 5.5</text>
+    <text x="878" y="616" font-size="13" font-weight="600" fill="#f6f8fc" text-anchor="end">Medium</text>
+    <text x="920" y="616" font-size="13" font-weight="600" fill="#f6f8fc" text-anchor="end">Auto</text>
+  </g>
+
+  <!-- right pane: dark gray panel with a task list -->
+  <rect x="1411" y="0" width="1" height="640" fill="#8a8f99" fill-opacity="0.25"/>
+  <rect x="1412" y="0" width="188" height="640" fill="#3a3d44" fill-opacity="0.92"/>
+  <!-- pane tabs: the selected one on a dark veil -->
+  <rect x="1422" y="14" width="64" height="28" rx="6" fill="#8a8f99" fill-opacity="0.15"/>
+  <text x="1454" y="33" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">Tasks</text>
+  <text x="1520" y="33" font-size="13" fill="#9dabe0" text-anchor="middle">Diff</text>
+  <text x="1566" y="33" font-size="13" fill="#9dabe0" text-anchor="middle">Files</text>
+  <rect x="1422" y="52" width="168" height="1" fill="#8a8f99" fill-opacity="0.25"/>
+  <circle cx="1434" cy="78" r="6" fill="#7df08a"/>
+  <path d="M1431 78 l2 2 l4 -4" stroke="#12151a" stroke-width="1.5" fill="none"/>
+  <text x="1448" y="83" font-size="13" fill="#e6eaf6">Read the script</text>
+  <circle cx="1434" cy="106" r="6" fill="#7df08a"/>
+  <path d="M1431 106 l2 2 l4 -4" stroke="#12151a" stroke-width="1.5" fill="none"/>
+  <text x="1448" y="111" font-size="13" fill="#e6eaf6">Add --dry-run flag</text>
+  <circle cx="1434" cy="134" r="6" fill="none" stroke="#ffe05a" stroke-width="1.5"/>
+  <text x="1448" y="139" font-size="13" fill="#ffffff">Test both modes</text>
 </svg>
