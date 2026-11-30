@@ -14,6 +14,8 @@ const DIALOG = '#c6cad0'
 const DIALOG_TEXT = '#12151a'
 const TRACK = '#0c1e74'
 const CYAN = '#6fe6f0'
+// Dark gray for the app's side panels: the dialog gray, darkened so light text reads.
+const PANEL = '#3a3d44'
 // Hard, offset, unblurred shadow (black alpha 150, offset 9x7).
 const SHADOW = { x: 9, y: 7, blur: 0, color: '#00000096' } as const
 
@@ -26,8 +28,8 @@ const { theme, problems } = makeColors({
       anchors: {
         'surface-0': TRACK,
         'surface-1': DESKTOP,
-        'surface-2': DESKTOP,
-        'surface-3': '#24328f',
+        'surface-2': PANEL,
+        'surface-3': '#44474f',
         'text-primary': '#ffffff',
         'text-secondary': WINDOW_TEXT,
         'text-muted': '#9dabe0',
@@ -101,8 +103,8 @@ const dialogRule: ThemeMessageRule = {
 }
 
 // The dithered desktop: a 2x2 checker of dots on the desktop blue, drawn as a
-// still scene so the app's panels (the message box included) can be made
-// see-through with a clear glass and show the dither behind them.
+// still scene. The app's panels (side bars, message box, the area behind the
+// messages) sit on it as a see-through dark gray veil.
 const SCENE_NAME = 'dither'
 const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
 <defs><pattern id="d" width="4" height="4" patternUnits="userSpaceOnUse">
@@ -115,7 +117,7 @@ const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" p
 
 const BASE: ThemeSetArgs = {
   colors: theme,
-  backdrop: { scene: SCENE_NAME, glass: { blur: 0, opacity: 0 } },
+  backdrop: { scene: SCENE_NAME, glass: { blur: 0, tint: PANEL, opacity: 0.6 } },
 }
 
 const LOOK: ThemeSetArgs = {
