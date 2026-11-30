@@ -42,11 +42,16 @@ gets colors only:
 
 ## Install
 
+In Claude Code, add this repository by its git URL, then install the plugin:
+
 ```
-/plugin install turbo-vision-look --marketplace <owner>/<repo>
+/plugin marketplace add https://github.com/morgoth990/TurboClaudeCodeTheme.git
 ```
 
-Replace `<owner>/<repo>` with this repository, answer `y` to add it, then pick a scope.
+```
+/plugin install turbo-vision-look@turbo-claude-code-theme
+```
+
 New sessions get the look; disable or uninstall the plugin to go back to the default.
 
 ## Troubleshooting
